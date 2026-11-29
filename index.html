@@ -691,7 +691,7 @@
       document.getElementById('final-caps').textContent = stackedCaps.length + ' 개';
       document.getElementById('final-best').textContent = bestScore.toLocaleString() + ' PTS';
 
-            const pageUrl = window.location.origin + window.location.pathname;
+      const pageUrl = window.location.origin + window.location.pathname;
       const shareText = `🧢 또리 캡모자 쌓기 💂\n캡모자 ${stackedCaps.length}개 쌓고 ${score.toLocaleString()}점 달성!\n\n${pageUrl}`;
       if (btnShareX) {
         btnShareX.href = `https://x.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
