@@ -273,9 +273,7 @@
             const AudioCtx = window.AudioContext || window.webkitAudioContext;
             if (AudioCtx) this.ctx = new AudioCtx();
           }
-            if (this.ctx && this.ctx.state !== 'running') {
-  this.ctx.resume().catch(() => {});
-}
+            if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
         } catch (err) {}
       }
 
@@ -1057,12 +1055,22 @@
       ctx.fillRect(0, 0, w, h);
 
       if (stackedCaps.length >= 20) {
-        const moonX = w - 64;
-        const moonY = 58;
+        const moonGrid = [
+          "..XXXX..",
+          ".XXX....",
+          "XXX.....",
+          "XXX.....",
+          "XXX.....",
+          "XXX.....",
+          ".XXX....",
+          "..XXXX.."
+        ];
         ctx.fillStyle = '#ffca3a';
-        ctx.fillRect(moonX, moonY, 20, 24);
-        ctx.fillStyle = heightProgress < 0.8 ? '#5e81ac' : '#1e2235';
-        ctx.fillRect(moonX + 8, moonY - 2, 16, 20);
+        moonGrid.forEach((row, r) => {
+          for (let c = 0; c < row.length; c++) {
+            if (row[c] === 'X') ctx.fillRect(w - 64 + c * 4, 50 + r * 4, 4, 4);
+          }
+        });
       }
 
       if (stackedCaps.length >= 10) {
