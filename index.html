@@ -273,7 +273,9 @@
             const AudioCtx = window.AudioContext || window.webkitAudioContext;
             if (AudioCtx) this.ctx = new AudioCtx();
           }
-          if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+            if (this.ctx && this.ctx.state !== 'running') {
+  this.ctx.resume().catch(() => {});
+}
         } catch (err) {}
       }
 
@@ -727,7 +729,7 @@
     }
 
     function spawnCap() {
-      const margin = 48;
+      const margin = 80;
       const x = margin + Math.random() * Math.max(40, canvas.width - margin * 2);
       const dir = Math.random() > 0.5 ? 1 : -1;
       const roll = Math.random();
@@ -744,7 +746,7 @@
         swayAmp = 10;
       } else if (roll < 0.20) {
         capKind = 'wind';
-        baseSpeed += 40;
+        baseSpeed += 15;
         swayAmp = 22;
       }
 
